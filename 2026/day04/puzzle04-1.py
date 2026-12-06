@@ -31,10 +31,48 @@ for code in data:
 
         for possibleSolution in range(len(colorsTemp), length):
 
-            posTemp = []
+            print()
+            viable = True
+
+            temp = '?' * possibleSolution
+
+            for pos in range(length):
+
+                tempPos = pos % possibleSolution
+
+                if temp[tempPos] == '?':
+
+                    if tempPos > 0:
+
+                        temp = temp[:tempPos-1] + code[pos] + temp[tempPos:]
+
+                    else:
+
+                        temp = code[pos] + temp[1:]
+
+                    print(temp)
+
+                elif temp[tempPos] == code[pos]:
+
+                    pass
+
+                else:
+
+                    viable = False
+
+            if viable == True:
+
+                count += possibleSolution
+                print()
+                break
+
 
             
 
 
 
 print(f'Solution: {count}')
+
+
+
+# idea: iterate through possible solutions, then create temporary instructions and iterate through the code using the possible solution as mod
