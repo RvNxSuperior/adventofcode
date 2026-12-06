@@ -36,23 +36,17 @@ for code in data:
 
             temp = '?' * possibleSolution
 
-            for pos in range(length):
+            for pos in positions:
 
                 tempPos = pos % possibleSolution
 
                 if temp[tempPos] == '?':
 
-                    if tempPos > 0:
-
-                        temp = temp[:tempPos-1] + code[pos] + temp[tempPos:]
-
-                    else:
-
-                        temp = code[pos] + temp[1:]
+                    temp = temp[:tempPos] + positions[pos] + temp[tempPos+1:]
 
                     print(temp)
 
-                elif temp[tempPos] == code[pos]:
+                elif temp[tempPos] == positions[pos]:
 
                     pass
 
@@ -63,8 +57,11 @@ for code in data:
             if viable == True:
 
                 count += possibleSolution
-                print()
+                print(viable)
                 break
+
+            else:
+                print(viable)
 
 
             
@@ -72,7 +69,11 @@ for code in data:
 
 
 print(f'Solution: {count}')
+print(f'Code count: {len(data)}')
+print(f'Average instructions per code: {round(count/len(data), 2)}')
 
 
 
 # idea: iterate through possible solutions, then create temporary instructions and iterate through the code using the possible solution as mod
+# not 6714, too low
+# not 7338, too low
