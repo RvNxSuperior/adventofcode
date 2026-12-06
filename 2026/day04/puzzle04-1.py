@@ -1,3 +1,5 @@
+import math
+
 path = '2026/day04/input.txt'
 
 with open(path) as file:
@@ -5,10 +7,12 @@ with open(path) as file:
 
 colors = ['r', 'o', 'y', 'g', 'b', 'v']
 
+solution = 0
 count = 0
 
 for code in data:
 
+    count += 1
     length = len(code)
     positions = dict()
     colorsTemp = []
@@ -25,28 +29,28 @@ for code in data:
 
     if len(colorsTemp) <= 1:
 
-        count += 1
+        solution += 1
+        print(f'{count}: {code} - 1')
 
     else:
 
         for possibleSolution in range(len(colorsTemp), length):
 
-            print()
             viable = True
 
-            temp = '?' * possibleSolution
+            instructions = '?' * possibleSolution
 
             for pos in positions:
 
                 tempPos = pos % possibleSolution
 
-                if temp[tempPos] == '?':
+                if instructions[tempPos] == '?':
 
-                    temp = temp[:tempPos] + positions[pos] + temp[tempPos+1:]
+                    instructions = instructions[:tempPos] + positions[pos] + instructions[tempPos+1:]
 
-                    print(temp)
+                    #print(instructions)
 
-                elif temp[tempPos] == positions[pos]:
+                elif instructions[tempPos] == positions[pos]:
 
                     pass
 
@@ -56,24 +60,29 @@ for code in data:
 
             if viable == True:
 
-                count += possibleSolution
-                print(viable)
+                solution += possibleSolution
+                print(f'{count}: {code} - {possibleSolution}')
+                #print((instructions * math.ceil(length/possibleSolution))[:length])
                 break
 
-            else:
-                print(viable)
+        if viable == False:
+
+            solution += length
 
 
             
 
 
 
-print(f'Solution: {count}')
+
+print(f'Solution: {solution}')
 print(f'Code count: {len(data)}')
-print(f'Average instructions per code: {round(count/len(data), 2)}')
+print(f'Average instructions per code: {round(solution/len(data), 2)}')
 
 
 
 # idea: iterate through possible solutions, then create temporary instructions and iterate through the code using the possible solution as mod
 # not 6714, too low
 # not 7338, too low
+# not 7941
+
