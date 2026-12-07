@@ -8,19 +8,22 @@ print(data)
 
 # functions
 
-def layer(inputList, instructionList, depth):
+def layer(entry: list, instructionList, depth):
 
-    output = []
+    output = [entry]
 
-    output.append(inputList)
+    depth -= 1
 
-    for item in instructionList:
+    if depth >= 0:
 
-        output.append(inputList.append(item))
+        for i in instructionList:
+            entryTemp = entry.copy()
+            entryTemp.append(i)
+            output.extend(layer(entryTemp, instructionList, depth))
 
-    layer += 1
+    
 
-    return output, layer
+    return output
 
 
 
@@ -30,5 +33,8 @@ def layer(inputList, instructionList, depth):
 # preprocessing
 # finding all possible solutions up until 3 deep
 
-depth = 0
+solutionList = []
 
+solutionList = layer(entry=solutionList, instructionList=data, depth=3)
+
+print(len(solutionList))
