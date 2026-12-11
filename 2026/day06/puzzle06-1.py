@@ -38,6 +38,8 @@ print(dataDict)
 print(len(dataDict))
 print(math.sqrt(len(dataDict)))
 
+sideLength = int(math.sqrt(len(dataDict)))
+
 connectionDict = {}
 
 for datapoint in dataDict:
@@ -60,7 +62,37 @@ for i in connectionDict:
 
 # processing
 
-used = []
+# generate grid
+
+grid = []
+
+for y in range(sideLength):
+
+    grid.append([None])
+
+    for x in range(sideLength):
+
+        grid[y].append([None])
+
+grid.pop(0)
+
+
+
+# solving
+
+grid[0][0] = connectionDict[2][0]
+
+for x in range(1, sideLength-1):
+
+    matched = False
+
+    while matched == False:
+
+        if grid[0][0] in 
+    
+
+
+
 
 ### idea ###
 # solve from the outside to the inside (like a puzzle)
