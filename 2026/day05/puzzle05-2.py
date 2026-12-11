@@ -10,19 +10,27 @@ print(data)
 
 # functions
 
-def layer(entry: list, instructionList, depth):
+def layer(entry: int, instructionList, depth):
 
-    output = [entry]
+    output = 0
 
     depth -= 1
 
-    if depth >= 0:
+    if entry < 10000 and depth > 0:
 
-        for i in instructionList:
-            entryTemp = entry.copy()
-            entryTemp.append(i)
-            output.extend(layer(entryTemp, instructionList, depth))
+        for instruction in instructionList:
+            entryTemp = compute(entry, instruction)
+            layerTemp = layer(entryTemp, instructionList, depth)
 
+            if layerTemp == -1:
+
+                output += entryTemp
+
+            else:
+                output += layerTemp
+
+    else:
+        output = -1
     
 
     return output
@@ -69,3 +77,69 @@ def compute(num, instruction: str):
 
     return num
 
+
+
+# processing
+
+entry = 0
+
+entry = layer(entry, instructionList=data, depth=6)
+
+print(f'Solution: {entry}')
+
+
+
+entrySet = {0}
+solutionSet = set()
+delta = -1
+
+while delta != 0:
+
+    length1 = len(entrySet)
+
+    entrySetTemp = set()
+    entrySetDiscard = set()
+
+    print(len(entrySet))
+    #print(entrySet)
+
+    for entry in entrySet:
+
+        for instruction in data:
+
+            temp = compute(entry, instruction=instruction)
+
+            if temp >= 10000:
+                solutionSet.add(entry)
+                entrySetDiscard.add(entry)
+
+            else:
+                entrySetTemp.add(temp)
+                entrySetDiscard.add(entry)
+
+    #print(entrySetDiscard)
+    entrySet.discard(0)
+    entrySet.difference_update(entrySetDiscard)
+    entrySet.update(entrySetTemp)
+
+    length2 = len(entrySet)
+    delta = length2 - length1
+
+solutionSet.update(entrySet)
+
+solution = 0
+
+for i in solutionSet:
+    solution += i
+
+print(f'Solution: {solution}')
+
+
+
+
+
+
+# two idead:
+# first: implement like 05-1 and just use recursion, sort for duplicates in set later
+# second: start with set and therefore regulate duplicates, doesn't necessarily require recursion
+# not 41263445, too low
