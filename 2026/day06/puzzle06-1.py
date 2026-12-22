@@ -6,6 +6,20 @@ with open(path) as file:
     data = file.read().splitlines()
 
 
+ids = {1:[47,30], 2:[29,59], 3:[56,35]}
+
+
+# functions
+
+def findInGrid(data):
+    for y in range(length):
+
+        for x in range(length):
+
+            if grid[y][x] == data:
+
+                return [x, y]
+
 # preprocessing
 
 dataDict = dict()
@@ -100,7 +114,7 @@ used.append(previousMatch)
 #connectionDict[2].remove(connectionDict[2][0])
 
 for x in range(1, sideLength-1):
-    print(f'Pos: {x}')
+    #print(f'Pos: {x}')
 
     for possibleMatch in previousMatchSet:
 
@@ -126,7 +140,7 @@ for possibleMatch in previousMatchSet:
         #connectionDict[2].remove(possibleMatch)
         #dataDict.pop(possibleMatch)
     
-print(grid[0])
+#print(grid[0])
 
 # rest of grid
 
@@ -154,8 +168,33 @@ print(f'Solution: {grid[math.floor(sideLength/2)][math.floor(sideLength/2)]}')
 
 
 
-### idea ###
+# part 2
+
+vectors1 = [[ids[2][0] - ids[1][0], ids[2][1] - ids[1][1]], [ids[3][0] - ids[2][0], ids[3][1] - ids[2][1]], [ids[1][0] - ids[3][0], ids[1][1] - ids[3][1]]]
+
+id1 = findInGrid(1)
+id2 = findInGrid(2)
+id3 = findInGrid(3)
+
+print(id1)
+print(id2)
+print(id3)
+
+vectors2 = [[id2[0] - id1[0], id2[1] - id1[1]], [id3[0] - id2[0], id3[1] - id2[1]], [id1[0] - id3[0], id1[1] - id3[1]]]
+
+print(vectors1)
+print(vectors2)
+
+
+### idea part 1 ###
 # solve from the outside to the inside (like a puzzle)
 # 1. choose one corner
 # 2. extend the edge to the next corners
 # 3. every not assigned piece can be linked to one position via its connections
+
+### ideas part 2 ###
+# find vectors between the three given points
+# find vectors between the points in the solved grid
+# hopefully find a way to permute it (turning or flipping) that matches
+# add the offsets of the points later
+
