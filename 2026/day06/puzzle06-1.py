@@ -34,9 +34,9 @@ for datapoint in data:
 
             dataDict.update({i:{datapoint1}})
 
-print(dataDict)
-print(len(dataDict))
-print(math.sqrt(len(dataDict)))
+#print(dataDict)
+print(f'Datapoint count: {len(dataDict)}')
+print(f'Calculated side length: {math.sqrt(len(dataDict))}')
 
 sideLength = int(math.sqrt(len(dataDict)))
 
@@ -54,10 +54,16 @@ for datapoint in dataDict:
 
         connectionDict.update({length:[datapoint]})
 
+dataSum = 0
 
 for i in connectionDict:
 
     print(f'{i}: {len(connectionDict[i])}')
+
+    dataSum += len(connectionDict[i])
+
+print(f'Data Sum: {dataSum}')
+
 
 
 # processing
@@ -70,27 +76,81 @@ for y in range(sideLength):
 
     grid.append([None])
 
-    for x in range(sideLength):
+    for x in range(sideLength-1):
 
         grid[y].append([None])
 
-grid.pop(0)
 
 
+print(f'Grid height: {len(grid)}')
+print(f'Grid width: {len(grid[0])}')
+print()
 
 # solving
 
+# first line
+
+used = []
+
 grid[0][0] = connectionDict[2][0]
+previousMatch = connectionDict[2][0]
+previousMatchSet = dataDict[previousMatch]
+used.append(previousMatch)
+#dataDict.pop(connectionDict[2][0])
+#connectionDict[2].remove(connectionDict[2][0])
 
 for x in range(1, sideLength-1):
+    print(f'Pos: {x}')
 
-    matched = False
+    for possibleMatch in previousMatchSet:
 
-    while matched == False:
+        if possibleMatch in connectionDict[3] and possibleMatch not in used:
 
-        if grid[0][0] in 
+            grid[0][x] = possibleMatch
+            previousMatch = possibleMatch
+            previousMatchSet = dataDict[previousMatch]
+            used.append(previousMatch)
+            #connectionDict[3].remove(possibleMatch)
+            #dataDict.pop(possibleMatch)
+
+            break
+
+for possibleMatch in previousMatchSet:
+
+    if possibleMatch in connectionDict[2]:
+
+        grid[0][sideLength-1] = possibleMatch
+        previousMatch = possibleMatch
+        previousMatchSet = dataDict[previousMatch]
+        used.append(possibleMatch)
+        #connectionDict[2].remove(possibleMatch)
+        #dataDict.pop(possibleMatch)
     
+print(grid[0])
 
+# rest of grid
+
+for y in range(sideLength-1):
+
+    for x in range(sideLength):
+
+        for possibleMatch in dataDict[grid[y][x]]:
+
+            if possibleMatch in dataDict and possibleMatch not in used:
+
+                grid[y+1][x] = possibleMatch
+                used.append(possibleMatch)
+                #connectionDict[len(dataDict[possibleMatch])].remove(possibleMatch)
+                #dataDict.pop(possibleMatch)
+
+                break
+
+
+
+print(f'Height final: {len(grid)}')
+print(f'Width final: {len(grid[1])}')
+
+print(f'Solution: {grid[math.floor(sideLength/2)][math.floor(sideLength/2)]}')
 
 
 
